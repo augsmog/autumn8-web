@@ -33,8 +33,13 @@ html,body{margin:0;background:#195F47}
 .wb-mast{background:var(--desk)}
 .wb-mast-inner,.wb-head{width:min(100%,1390px);margin:auto;padding-left:max(clamp(20px,5vw,76px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,76px),env(safe-area-inset-right,0px))}
 .wb-mast-inner{min-height:53px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wb-brand{display:inline-flex;align-items:center;gap:0;color:#fff9eb;font-size:29px;font-weight:760;line-height:1;letter-spacing:-.075em;text-decoration:none}
-.wb-brand .wb-eight{height:1.08em;width:.82em;display:block;margin:-.04em 0 0 .2em;overflow:visible}
+.wb-brand{display:inline-block;white-space:nowrap;color:#fff9eb;font-size:29px;font-weight:700;line-height:1;letter-spacing:-.01em;text-decoration:none}
+.wb-brand .wb-eight{display:inline-block;vertical-align:baseline;height:.74em;width:.385em;margin-left:.07em;overflow:visible}
+.wb-lf{transform-box:fill-box;transform-origin:50% 50%}
+.wb-brand:hover .wb-lf1,.wb-brand:focus-visible .wb-lf1{animation:wb-gust 1.7s cubic-bezier(.35,.1,.25,1) both}
+.wb-brand:hover .wb-lf2,.wb-brand:focus-visible .wb-lf2{animation:wb-gust-r 1.7s cubic-bezier(.35,.1,.25,1) .14s both}
+@keyframes wb-gust{0%{transform:none}6%{transform:translate(-24px,6px) rotate(-9deg)}12%{transform:translate(30px,-12px) rotate(11deg)}18%{transform:translate(-18px,-30px) rotate(-7deg)}26%{transform:translate(54px,-102px) rotate(40deg)}52%{transform:translate(210px,-234px) rotate(330deg) scale(1.14)}64%{transform:translate(102px,-90px) rotate(392deg) scale(1.06)}74%{transform:translate(18px,-12px) rotate(348deg)}82%{transform:rotate(369deg)}89%{transform:rotate(354deg)}95%{transform:rotate(363deg)}100%{transform:rotate(360deg)}}
+@keyframes wb-gust-r{0%{transform:none}6%{transform:translate(24px,-6px) rotate(8deg)}12%{transform:translate(-30px,9px) rotate(-12deg)}18%{transform:translate(18px,-18px) rotate(7deg)}26%{transform:translate(78px,-60px) rotate(-36deg)}52%{transform:translate(252px,-120px) rotate(-336deg) scale(1.12)}64%{transform:translate(120px,-48px) rotate(-394deg) scale(1.05)}74%{transform:translate(24px,-6px) rotate(-349deg)}82%{transform:rotate(-370deg)}89%{transform:rotate(-354deg)}95%{transform:rotate(-363deg)}100%{transform:rotate(-360deg)}}
 .wb-room{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100dvh - 53px);padding-bottom:66px;background-color:var(--desk);background-image:linear-gradient(125deg,#4f8a6f22,transparent 52%,#06241836),linear-gradient(90deg,#d0ebdd19 1px,transparent 1px),linear-gradient(#d0ebdd19 1px,transparent 1px),linear-gradient(90deg,#d0ebdd09 1px,transparent 1px),linear-gradient(#d0ebdd09 1px,transparent 1px);background-size:100% 100%,96px 96px,96px 96px,16px 16px,16px 16px;background-position:center,12px 10px,12px 10px,12px 10px,12px 10px}
 .wb-head{padding-top:clamp(23px,3.2vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:relative;z-index:2}
 .wb-head h1{color:#f9f7e9;font:770 clamp(54px,7.4vw,106px)/.87 "Archivo Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.082em;margin:0}
@@ -105,7 +110,6 @@ html,body{margin:0;background:#195F47}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="leaf" viewBox="0 0 320 200"><path d="M160 8 C 214 46 250 104 168 184 C 160 188 152 186 146 180 C 72 106 104 46 160 8 Z"/></symbol>
-<symbol id="eight" viewBox="112 22 200 378"><g transform="translate(50 26) rotate(-5 160 100)"><path d="M160 8 C 214 46 250 104 168 184 C 160 188 152 186 146 180 C 72 106 104 46 160 8 Z" fill="#E3A72F"/><path d="M160 22 L157 176 M158 74 L192 54 M157 108 L198 86 M158 74 L126 56 M157 108 L118 90" stroke="#195F47" stroke-width="7" fill="none" stroke-linecap="round"/></g><g transform="translate(50 394) scale(1 -1) rotate(-5 160 100)"><path d="M160 8 C 214 46 250 104 168 184 C 160 188 152 186 146 180 C 72 106 104 46 160 8 Z" fill="#E8892C"/><path d="M160 22 L157 176 M158 74 L192 54 M157 108 L198 86 M158 74 L126 56 M157 108 L118 90" stroke="#195F47" stroke-width="7" fill="none" stroke-linecap="round"/></g></symbol>
 <symbol id="i-grip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="1"/><circle cx="19" cy="9" r="1"/><circle cx="5" cy="9" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="5" cy="15" r="1"/></g></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></g></symbol>
 <symbol id="i-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
@@ -113,7 +117,7 @@ html,body{margin:0;background:#195F47}
 
 <div class="wb">
 <header class="wb-mast"><div class="wb-mast-inner">
-<a class="wb-brand" href="/">Autumn<span class="wb-sr">8</span><svg class="wb-eight" viewBox="112 22 200 378" preserveAspectRatio="none" aria-hidden="true"><use href="#eight"/></svg></a>
+<a class="wb-brand" href="/">Autumn<span class="wb-sr">8</span><svg class="wb-eight" viewBox="114 29 188 362" aria-hidden="true"><g class="wb-lf wb-lf1"><g transform="translate(212 0) scale(1.45 1) translate(-212 0)"><g transform="translate(50 26) rotate(-5 160 100)"><path d="M160 8 C 214 46 250 104 168 184 C 160 188 152 186 146 180 C 72 106 104 46 160 8 Z" fill="#E3A72F"/><path d="M160 22 L157 176 M158 74 L192 54 M157 108 L198 86 M158 74 L126 56 M157 108 L118 90" stroke="#195F47" stroke-width="7" fill="none" stroke-linecap="round"/></g></g></g><g class="wb-lf wb-lf2"><g transform="translate(212 0) scale(1.45 1) translate(-212 0)"><g transform="translate(50 394) scale(1 -1) rotate(-5 160 100)"><path d="M160 8 C 214 46 250 104 168 184 C 160 188 152 186 146 180 C 72 106 104 46 160 8 Z" fill="#E8892C"/><path d="M160 22 L157 176 M158 74 L192 54 M157 108 L198 86 M158 74 L126 56 M157 108 L118 90" stroke="#195F47" stroke-width="7" fill="none" stroke-linecap="round"/></g></g></g></svg></a>
 </div></header>
 <section class="wb-room" aria-labelledby="wb-title">
 <div class="wb-head">
