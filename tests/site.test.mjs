@@ -70,14 +70,13 @@ for (const [w, h] of [[1280, 800], [720, 900], [390, 844]]) {
   await page.mouse.up();
   const after = await piece.boundingBox();
   ok(Math.abs(after.x - before.x) > 10 || Math.abs(after.y - before.y) > 10, `${w}px: dragging the grip moves the piece`);
-  ok(await page.locator('#reset').isVisible(), `${w}px: reset button appears after a move`);
-  await page.locator('#reset').click();
-  const reset = await piece.boundingBox();
-  ok(Math.abs(reset.x - before.x) < 2 && Math.abs(reset.y - before.y) < 2, `${w}px: reset puts the piece back`);
+  ok(await page.locator('#reset, #wb-help-line').count() === 0, `${w}px: no help bar or reset button`);
+  ok(!(await page.textContent('body')).includes('Explore a piece'), `${w}px: no help text`);
+  ok(await page.evaluate(() => getComputedStyle(document.getElementById('table'), '::before').content) === 'none', `${w}px: no ruler above the table`);
   await grip.focus();
   await page.keyboard.press('ArrowRight');
   const nudged = await piece.boundingBox();
-  ok(nudged.x > reset.x, `${w}px: arrow key nudges the piece`);
+  ok(nudged.x > after.x, `${w}px: arrow key nudges the piece`);
 
   await page.addScriptTag({ content: AXE });
   const axe = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations
