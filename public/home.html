@@ -30,7 +30,7 @@
 html,body{margin:0;background:#195F47}
 .wb{--desk:#195F47;--ink:#17212d;--paper:#faf5e9;--accent:#dbea55;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color:#f9f6e9;font-family:var(--sans);background:var(--desk)}
 .wb *,.wb *::before,.wb *::after{box-sizing:border-box}
-.wb-mast{background:var(--desk);position:relative;z-index:5}
+.wb-mast{background:var(--desk);position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
 .wb-mast-inner,.wb-head{width:min(100%,1390px);margin:auto;padding-left:max(clamp(20px,5vw,76px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,76px),env(safe-area-inset-right,0px))}
 .wb-mast-inner{min-height:53px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wb-brand{position:relative;display:inline-block;white-space:nowrap;color:#fff9eb;font-size:29px;font-weight:700;line-height:1;letter-spacing:-.01em;text-decoration:none;--gx:1;--gy:0;--gs:1;--ang:0deg}
@@ -103,10 +103,11 @@ html,body{margin:0;background:#195F47}
 @media (max-width:800px){
 .wb-mast-inner{min-height:46px}.wb-brand{font-size:25px}
 .wb-head{padding:22px 16px 0;align-items:flex-start}.wb-head h1{font-size:clamp(48px,10vw,69px)}
-.wb-table{height:max(590px,146vw);margin-top:16px}
-.wb-piece{--ratio:1.6}
-.wb-print{--x:4%;--y:4.5%;--w:54.5%;--ratio:1.53}
-.wb-drawing{--x:5%;--y:71%;--w:52%;--ratio:2.15}
+.wb-table{height:auto;margin-top:8px;padding:18px 16px 44px;display:grid;gap:34px;justify-items:center}
+.wb-piece{--ratio:1.6;position:relative;left:auto;top:auto;width:min(100%,440px)}
+.wb-print{--ratio:1.53;--tilt:-2deg;justify-self:start}
+.wb-drawing{--ratio:2.15;--tilt:1.6deg;justify-self:end}
+.wb-room{min-height:0}
 .wb-tools{height:30px}.wb .wb-grip{font-size:clamp(9px,1.75vw,10px);gap:3px;letter-spacing:.015em;min-height:30px}
 .wb .wb-share{min-width:28px;min-height:28px;margin-right:-3px}.wb-grip svg{width:14px}.wb-share svg{width:12px}
 .wb-caption .wb-name{font-size:clamp(15px,3.6vw,23px)}.wb-caption .wb-credit{font-size:clamp(9px,1.9vw,13px)}
@@ -202,6 +203,11 @@ brand.classList.remove('wb-gusting');void brand.offsetWidth;brand.classList.add(
 brand.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;const r=brand.getBoundingClientRect();
 gust((r.left+r.width/2-e.clientX)/(r.width/2),(r.top+r.height/2-e.clientY)/(r.height/2))});
 brand.addEventListener('focus',()=>{if(brand.matches(':focus-visible'))gust(1,0)});
+let lastY=window.scrollY,lastDir=0,idleT=0,lastScrollGust=0;
+window.addEventListener('scroll',()=>{const y=window.scrollY,d=Math.sign(y-lastY);lastY=y;if(!d)return;
+const now=performance.now(),fresh=now-idleT>350||d!==lastDir;idleT=now;lastDir=d;
+if(!fresh||now-lastScrollGust<1400)return;const r=brand.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+lastScrollGust=now;gust(d,d*.45)},{passive:true});
 brand.addEventListener('animationend',e=>{if(e.animationName==='wb-tumble-b')brand.classList.remove('wb-gusting')});}
 }
 </script>
